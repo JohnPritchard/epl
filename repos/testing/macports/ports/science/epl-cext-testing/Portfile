@@ -31,6 +31,7 @@ checksums       sha256 622532430a63ad26756eb51751c1815c96bca4722ca30cb961ebb35a2
 
 use_parallel_build  no
 
+configure.cppflags-append  "-DCX_DISABLE_ASSERT -DL2_CACHE_BYTES=0"
 
 if {[clang_variant_isset]} {
   configure.ldflags-append "-I/opt/local/include/libomp -L/opt/local/lib/libomp"

@@ -68,6 +68,7 @@ configure.args  --prefix=${__prefix} \
 
 use_parallel_build  no
 
+configure.cppflags-append  "-DCX_DISABLE_ASSERT -DL2_CACHE_BYTES=0"
 
 if {[clang_variant_isset]} {
   configure.ldflags-append "-I/opt/local/include/libomp -L/opt/local/lib/libomp"
