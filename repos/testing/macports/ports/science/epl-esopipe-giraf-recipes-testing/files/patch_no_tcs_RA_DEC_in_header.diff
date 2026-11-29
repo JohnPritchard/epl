@@ -1,5 +1,5 @@
---- giraf-2.19.4.82/reflex/giraf_plot_common.py.orig	2026-11-29 15:40:16
-+++ giraf-2.19.4.82/reflex/giraf_plot_common.py	2026-11-29 15:34:04
+--- reflex/giraf_plot_common.py.orig	2026-11-29 15:40:16
++++ reflex/giraf_plot_common.py	2026-11-29 15:34:04
 @@ -348,7 +348,10 @@
              HDUlist=pyfits.open(f.name)
              CRCM=HDUlist[0].header.get('CMETHOD','NONE')
