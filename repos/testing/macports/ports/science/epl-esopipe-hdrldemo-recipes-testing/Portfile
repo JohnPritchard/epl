@@ -38,7 +38,7 @@ post-extract {
     system "rm -rf ${workpath}/${distname}"
 }
 
-depends_build   port:pkgconfig
+depends_build   port:pkgconfig port:coreutils
 depends_lib     port:epl-esorex-testing port:curl port:erfa port:gsl
 configure.args  --with-cpl=${prefix} --with-erfa=${__prefix} --with-gsl=${__prefix}
 

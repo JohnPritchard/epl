@@ -42,7 +42,7 @@ pre-patch {
     reinplace "s|cpl_check_cpl_lib=\"libcplcore.la\"|cpl_check_cpl_lib=\"libcplcore.a\"|" ${workpath}/${instrument}-${pl_version}/configure
 }
 
-depends_build   port:pkgconfig
+depends_build   port:pkgconfig port:coreutils
 depends_lib     port:epl-cfitsio-testing port:epl-esorex-testing port:curl port:erfa port:gsl
 
 configure.args  --with-cfitsio=${prefix} \
