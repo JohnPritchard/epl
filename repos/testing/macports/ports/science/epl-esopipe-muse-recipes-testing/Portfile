@@ -39,7 +39,7 @@ post-extract {
 }
 
 depends_build   port:pkgconfig port:coreutils
-depends_lib     port:cairo port:epl-esorex-testing port:curl port:erfa port:gsl port:py313-scikit-learn
+depends_lib     port:cairo port:epl-esorex-testing port:curl port:erfa port:gsl port:py314-scikit-learn
 
 configure.args  --with-cpl=${prefix} --with-erfa=${__prefix} --with-gsl=${__prefix}
 
