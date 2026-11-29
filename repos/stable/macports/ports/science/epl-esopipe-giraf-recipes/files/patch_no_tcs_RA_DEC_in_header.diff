@@ -1,0 +1,14 @@
+--- giraf-2.19.4.82/reflex/giraf_plot_common.py.orig	2026-11-29 15:40:16
++++ giraf-2.19.4.82/reflex/giraf_plot_common.py	2026-11-29 15:34:04
+@@ -348,7 +348,10 @@
+             HDUlist=pyfits.open(f.name)
+             CRCM=HDUlist[0].header.get('CMETHOD','NONE')
+             self.INS_MODE=HDUlist[0].header['HIERARCH ESO INS MODE']
+-            self.RADEC=SkyCoord(HDUlist[0].header['RA'],HDUlist[0].header['DEC'], unit=(u.deg, u.deg), frame="icrs")
++            self.RADEC=SkyCoord(
++                HDUlist[0].header.get('RA',0.),HDUlist[0].header.get('DEC',0.), unit=(u.deg, u.deg),
++                frame="icrs",
++            )
+             self.extractedscience[CRCM] = PipelineProduct(f)
+             i=0
+             plp={}
