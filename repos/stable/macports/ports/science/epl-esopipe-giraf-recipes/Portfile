@@ -38,6 +38,8 @@ post-extract {
     system "rm -rf ${workpath}/${distname}"
 }
 
+patchfiles      patch_no_tcs_RA_DEC_in_header.diff
+
 depends_build   port:pkgconfig port:coreutils
 depends_lib     port:epl-cfitsio port:epl-esorex
 
