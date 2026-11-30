@@ -10,7 +10,7 @@ name            epl-esopipe-${instrument}-recipes
 set __name      esopipe-${instrument}-recipes
 set pl_version  2.11.6
 version         2.11.6-1
-revision        0
+revision        1
 categories      science
 license         GPL-2+
 platforms       darwin
@@ -38,10 +38,20 @@ post-extract {
     system "rm -rf ${workpath}/${distname}"
 }
 
-depends_build   port:pkgconfig port:coreutils
-depends_lib     port:cairo port:epl-esorex port:curl port:erfa port:gsl port:py314-scikit-learn
+set python_default_version 3.14
+python.default_version  [join [lrange [split ${python_default_version} .] 0 1] ""]
 
-configure.args  --with-cpl=${prefix} --with-erfa=${__prefix} --with-gsl=${__prefix}
+depends_build   port:pkgconfig port:coreutils
+depends_lib     port:cairo \
+                port:epl-esorex \
+                port:curl \
+                port:erfa \
+                port:gsl \
+                port:py${python.default_version}-scikit-learn
+
+configure.args  --with-cpl=${prefix} \
+                --with-erfa=${__prefix} \
+                --with-gsl=${__prefix}
 
 post-destroot {
     if {[file exists ${filespath}/setup_wkf_dirs] == 1} {

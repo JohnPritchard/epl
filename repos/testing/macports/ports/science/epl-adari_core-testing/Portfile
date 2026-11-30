@@ -33,8 +33,9 @@ checksums           rmd160 fe0f8b3f13871ce45bf20974b2356b533e5843cb \
 # binary and they don't clash in the package pool
 platforms       darwin
 
-# Generate a single package edps that uses the python 3.13 stack
-python.default_version  314
+# Generate a single package edps that uses the python${python_default_version} stack
+set python_default_version 3.14
+python.default_version  [join [lrange [split ${python_default_version} .] 0 1] ""]
 python.pep517       yes
 python.pep517_backend setuptools
 

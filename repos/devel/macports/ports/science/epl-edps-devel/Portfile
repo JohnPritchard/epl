@@ -33,8 +33,9 @@ checksums           rmd160 33335b76639d8b271d68d49ed98294582ce61846 \
 platforms       darwin
 
 
-# Generate a single package edps that uses the python 3.13 stack
-python.default_version  314
+# Generate a single package edps that uses the python${python_default_version} stack
+set python_default_version 3.14
+python.default_version  [join [lrange [split ${python_default_version} .] 0 1] ""]
 python.pep517       yes
 python.pep517_backend   setuptools
 

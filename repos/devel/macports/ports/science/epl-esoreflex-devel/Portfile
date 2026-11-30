@@ -28,19 +28,22 @@ distname            ${__name}-${version}
 checksums       rmd160 e29525392286fabef3d14be98caac3b2fce4390a
 set targetname  ${name}-${version}
 
+set python_default_version 3.14
+python.default_version  [join [lrange [split ${python_default_version} .] 0 1] ""]
+
 if { ${os.arch} eq "arm" } {
   depends_lib     port:openjdk11-zulu
 } else {
   depends_lib     port:openjdk11
 }
 depends_run     port:epl-esorex-devel \
-                port:py314-astropy \
-                port:py314-matplotlib \
-                port:py314-numpy \
-                port:py314-packaging \
-                port:py314-wxpython-4.0 \
-                port:py314-yaml \
-                port:python313 \
+                port:py${python.default_version}-astropy \
+                port:py${python.default_version}-matplotlib \
+                port:py${python.default_version}-numpy \
+                port:py${python.default_version}-packaging \
+                port:py${python.default_version}-wxpython-4.0 \
+                port:py${python.default_version}-yaml \
+                port:python${python.default_version} \
                 port:xterm
 
 patchfiles-append   patch_nav_toolbar_mpl-3.6.2
@@ -127,7 +130,7 @@ destroot {
     system "echo '# No default parameters should be specified for recipes under Reflex.' > ${destroot}${prefix}/etc/esoreflex_default_recipe_config.rc"
     reinplace "s|@@VERSION@@|${version}|g" ${destroot}${prefix}/etc/esoreflex.rc
     reinplace "s|@@JAVA@@|${java_cmd_path}/bin/java|g" ${destroot}${prefix}/etc/esoreflex.rc
-    reinplace "s|@@PYTHON_COMMAND@@|@@PREFIX@@/bin/python3.13|g" ${destroot}${prefix}/etc/esoreflex.rc
+    reinplace "s|@@PYTHON_COMMAND@@|@@PREFIX@@/bin/python${python_default_version}|g" ${destroot}${prefix}/etc/esoreflex.rc
     reinplace "s|@@PREFIX@@/bin|${__prefix}/bin|g" ${destroot}${prefix}/etc/esoreflex.rc
     reinplace "s|@@PREFIX@@/libexec|${__prefix}/libexec|g" ${destroot}${prefix}/etc/esoreflex.rc
     reinplace "s|@@PYTHON_PATH@@|@@ESOREFLEX_BASE@@/esoreflex/python|g" ${destroot}${prefix}/etc/esoreflex.rc
