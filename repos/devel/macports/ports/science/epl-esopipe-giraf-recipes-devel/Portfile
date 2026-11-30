@@ -10,7 +10,7 @@ name            epl-esopipe-${instrument}-recipes-devel
 set __name      esopipe-${instrument}-recipes
 set pl_version  2.19.5
 version         2.19.5-6
-revision        0
+revision        1
 categories      science
 license         GPL-2+
 platforms       darwin
