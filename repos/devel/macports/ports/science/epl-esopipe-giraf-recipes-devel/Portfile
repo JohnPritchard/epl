@@ -10,7 +10,7 @@ name            epl-esopipe-${instrument}-recipes-devel
 set __name      esopipe-${instrument}-recipes
 set pl_version  2.19.5
 version         2.19.5-6
-revision        1
+revision        2
 categories      science
 license         GPL-2+
 platforms       darwin
@@ -36,7 +36,13 @@ extract.post_args   "| tar -xf - ${distname}/${instrument}-${pl_version}.tar.gz"
 post-extract {
     system "tar -xzf ${workpath}/${distname}/${instrument}-${pl_version}.tar.gz -C ${workpath}"
     system "rm -rf ${workpath}/${distname}"
+    reinplace \
+      "s@OBJECT,INS.SLIT.NAME,INS.FILT.NAME,INS.GRAT.WLEN@OBJECT,INS.SLIT.NAME,INS.EXP.MODE,INS.GRAT.NAME,INS.GRAT.WLEN,INS.GRAT.ORDER@" \
+      ${worksrcpath}/reflex/giraf.xml.in
 }
+
+patchfiles      patch_no_tcs_RA_DEC_in_header.diff \
+                patch_INS.GRAT.ORDER_in_OCA.diff
 
 depends_build   port:pkgconfig port:coreutils
 depends_lib     port:epl-cfitsio-devel port:epl-esorex-devel
