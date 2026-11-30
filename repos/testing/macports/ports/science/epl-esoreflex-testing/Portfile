@@ -7,7 +7,7 @@ set prefix      ${__prefix}/libexec/epl/testing
 name            epl-esoreflex-testing
 set __name      esoreflex
 version         2.11.5
-revision        31
+revision        32
 categories      science
 license         GPL-2+ and ASL-1.1 and ASL-2.0 and ASL-like and BSD \
                 and BSD-style and CDDL and CPL and CC BY-NC-SA 3.0 and Custom \
