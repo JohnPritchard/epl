@@ -9,7 +9,6 @@ name            epl-molecfit_third_party-devel
 set __name      molecfit_third_party
 set __name      molecfit_third_party
 set __nd__name  [strsed ${__name} g/-devel//]
-#conflicts       molecfit_third_party-devel
 version         1.9.5
 revision       3
 categories      science
