@@ -1,0 +1,510 @@
+--- reflex/giraf_wkf.oca.orig	2026-11-30 16:38:02
++++ reflex/giraf_wkf.oca	2026-11-30 16:40:39
+@@ -252,7 +252,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -265,7 +265,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -293,7 +293,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+ 
+     product MASTER_FIBER_FLAT
+@@ -411,7 +411,7 @@
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+        and inputFile.DET.CHIP1.ID==DET.CHIP1.ID
+        and inputFile.DET.WIN1.BINX==DET.WIN1.BINX
+        and inputFile.DET.WIN1.BINY==DET.WIN1.BINY
+@@ -424,7 +424,7 @@
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+        and inputFile.DET.CHIP1.ID==DET.CHIP1.ID
+        and inputFile.DET.WIN1.BINX==DET.WIN1.BINX
+        and inputFile.DET.WIN1.BINY==DET.WIN1.BINY
+@@ -447,7 +447,7 @@
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as LINE_CATALOG from calibFiles where REFLEX.CATG == "LINE_CATALOG"
+@@ -462,14 +462,14 @@
+     select file as LINE_MASK from calibFiles where REFLEX.CATG == "LINE_MASK"
+        and inputFile.INSTRUME==INSTRUME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as SLIT_GEOMETRY_SETUP from calibFiles where REFLEX.CATG == "SLIT_GEOMETRY_SETUP"
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+ 
+     product ARC_EXTSPECTRA
+@@ -556,7 +556,7 @@
+     select file as FF_LOCCENTROID from calibFiles where REFLEX.CATG == "FF_LOCCENTROID"
+         and inputFile.INSTRUME==INSTRUME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+@@ -570,7 +570,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -583,7 +583,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -606,14 +606,14 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as SLIT_GEOMETRY_SETUP from calibFiles where REFLEX.CATG == "SLIT_GEOMETRY_SETUP"
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as GRATING_DATA from calibFiles where REFLEX.CATG == "GRATING_DATA"
+@@ -658,7 +658,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -671,7 +671,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -684,7 +684,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -707,7 +707,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as GRATING_DATA from calibFiles where REFLEX.CATG == "GRATING_DATA"
+@@ -718,14 +718,14 @@
+     select file as LINE_MASK from calibFiles where REFLEX.CATG == "LINE_MASK"
+        and inputFile.INSTRUME==INSTRUME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as SLIT_GEOMETRY_SETUP from calibFiles where REFLEX.CATG == "SLIT_GEOMETRY_SETUP"
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     recipe giscience;
+ }
+--- reflex/giraf_wkf_grp.oca.orig	2026-11-30 16:39:08
++++ reflex/giraf_wkf_grp.oca	2026-11-30 16:40:15
+@@ -252,7 +252,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -265,7 +265,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -293,7 +293,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+ 
+     product MASTER_FIBER_FLAT
+@@ -411,7 +411,7 @@
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+        and inputFile.DET.CHIP1.ID==DET.CHIP1.ID
+        and inputFile.DET.WIN1.BINX==DET.WIN1.BINX
+        and inputFile.DET.WIN1.BINY==DET.WIN1.BINY
+@@ -424,7 +424,7 @@
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+        and inputFile.DET.CHIP1.ID==DET.CHIP1.ID
+        and inputFile.DET.WIN1.BINX==DET.WIN1.BINX
+        and inputFile.DET.WIN1.BINY==DET.WIN1.BINY
+@@ -447,7 +447,7 @@
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as LINE_CATALOG from calibFiles where REFLEX.CATG == "LINE_CATALOG"
+@@ -462,14 +462,14 @@
+     select file as LINE_MASK from calibFiles where REFLEX.CATG == "LINE_MASK"
+        and inputFile.INSTRUME==INSTRUME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as SLIT_GEOMETRY_SETUP from calibFiles where REFLEX.CATG == "SLIT_GEOMETRY_SETUP"
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+ 
+     product ARC_EXTSPECTRA
+@@ -556,7 +556,7 @@
+     select file as FF_LOCCENTROID from calibFiles where REFLEX.CATG == "FF_LOCCENTROID"
+         and inputFile.INSTRUME==INSTRUME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+@@ -570,7 +570,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -583,7 +583,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -606,14 +606,14 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as SLIT_GEOMETRY_SETUP from calibFiles where REFLEX.CATG == "SLIT_GEOMETRY_SETUP"
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as GRATING_DATA from calibFiles where REFLEX.CATG == "GRATING_DATA"
+@@ -658,7 +658,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -671,7 +671,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -684,7 +684,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -707,7 +707,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as GRATING_DATA from calibFiles where REFLEX.CATG == "GRATING_DATA"
+@@ -718,14 +718,14 @@
+     select file as LINE_MASK from calibFiles where REFLEX.CATG == "LINE_MASK"
+        and inputFile.INSTRUME==INSTRUME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as SLIT_GEOMETRY_SETUP from calibFiles where REFLEX.CATG == "SLIT_GEOMETRY_SETUP"
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     recipe giscience;
+ }
+--- reflex/giraf_wkf_grp_night.oca.orig	2026-11-30 16:39:22
++++ reflex/giraf_wkf_grp_night.oca	2026-11-30 16:40:39
+@@ -252,7 +252,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -265,7 +265,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -293,7 +293,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+ 
+     product MASTER_FIBER_FLAT
+@@ -411,7 +411,7 @@
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+        and inputFile.DET.CHIP1.ID==DET.CHIP1.ID
+        and inputFile.DET.WIN1.BINX==DET.WIN1.BINX
+        and inputFile.DET.WIN1.BINY==DET.WIN1.BINY
+@@ -424,7 +424,7 @@
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+        and inputFile.DET.CHIP1.ID==DET.CHIP1.ID
+        and inputFile.DET.WIN1.BINX==DET.WIN1.BINX
+        and inputFile.DET.WIN1.BINY==DET.WIN1.BINY
+@@ -447,7 +447,7 @@
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as LINE_CATALOG from calibFiles where REFLEX.CATG == "LINE_CATALOG"
+@@ -462,14 +462,14 @@
+     select file as LINE_MASK from calibFiles where REFLEX.CATG == "LINE_MASK"
+        and inputFile.INSTRUME==INSTRUME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as SLIT_GEOMETRY_SETUP from calibFiles where REFLEX.CATG == "SLIT_GEOMETRY_SETUP"
+        and inputFile.INSTRUME==INSTRUME
+        and inputFile.INS.SLIT.NAME==INS.SLIT.NAME
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+ 
+     product ARC_EXTSPECTRA
+@@ -556,7 +556,7 @@
+     select file as FF_LOCCENTROID from calibFiles where REFLEX.CATG == "FF_LOCCENTROID"
+         and inputFile.INSTRUME==INSTRUME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+@@ -570,7 +570,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -583,7 +583,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -606,14 +606,14 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as SLIT_GEOMETRY_SETUP from calibFiles where REFLEX.CATG == "SLIT_GEOMETRY_SETUP"
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as GRATING_DATA from calibFiles where REFLEX.CATG == "GRATING_DATA"
+@@ -658,7 +658,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -671,7 +671,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -684,7 +684,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ))
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ))
+         and inputFile.DET.CHIP1.ID==DET.CHIP1.ID 
+         and inputFile.DET.WIN1.BINX==DET.WIN1.BINX 
+         and inputFile.DET.WIN1.BINY==DET.WIN1.BINY 
+@@ -707,7 +707,7 @@
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as GRATING_DATA from calibFiles where REFLEX.CATG == "GRATING_DATA"
+@@ -718,14 +718,14 @@
+     select file as LINE_MASK from calibFiles where REFLEX.CATG == "LINE_MASK"
+        and inputFile.INSTRUME==INSTRUME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     minRet = 1; maxRet = 1;
+     select file as SLIT_GEOMETRY_SETUP from calibFiles where REFLEX.CATG == "SLIT_GEOMETRY_SETUP"
+         and inputFile.INSTRUME==INSTRUME 
+         and inputFile.INS.SLIT.NAME==INS.SLIT.NAME 
+         and ( inputFile.INS.EXP.MODE==INS.EXP.MODE
+-	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME ));
++	  or ( inputFile.INS.GRAT.WLEN==INS.GRAT.WLEN and inputFile.INS.GRAT.NAME==INS.GRAT.NAME and inputFile.INS.GRAT.ORDER==INS.GRAT.ORDER ));
+ 
+     recipe giscience;
+ }
