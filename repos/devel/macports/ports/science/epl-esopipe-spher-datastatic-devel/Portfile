@@ -7,8 +7,8 @@ set __prefix    ${prefix}
 set prefix      ${__prefix}/libexec/epl/devel
 name            epl-esopipe-${instrument}-datastatic-devel
 set __name      esopipe-${instrument}-datastatic
-set pl_version 0.59.6
-version         0.59.6
+set pl_version 0.59.7
+version         0.59.7-1
 revision       0
 categories      science
 license         GPL-2+
@@ -23,7 +23,7 @@ long_description ESO data reduction pipeline for the SPHERE instrument. \
 master_sites    https://ftp.eso.org/pub/dfs/pipelines/kit_devel
 distname        ${instrument}-kit-${version}
 dist_subdir     epl-esopipe-${instrument}
-checksums       sha256 0275f4ba803d1cfedbf9b5df6f2f57003a06ad98cf639a643b8b388fadef5ba8
+checksums       sha256 c16a62b8dbf5ce25605d1dbc0f54b7f3577ad855795e6855ac364f5a87e2daee
 
 worksrcdir          ${instrument}-calib-${pl_version}
 extract.post_args   "| tar -xf - ${distname}/${instrument}-calib-${pl_version}.tar.gz"
