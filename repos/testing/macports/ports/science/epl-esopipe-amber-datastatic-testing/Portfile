@@ -8,7 +8,7 @@ set prefix      ${__prefix}/libexec/epl/testing
 name            epl-esopipe-${instrument}-datastatic-testing
 set __name      esopipe-${instrument}-datastatic
 set pl_version  4.4.5
-version         4.4.5-17
+version         4.4.5-18
 revision       0
 categories      science
 license         GPL-2+
@@ -23,7 +23,7 @@ long_description ESO data reduction pipeline for the AMBER instrument. \
 master_sites    https://ftp.eso.org/pub/dfs/pipelines/instruments/${instrument}
 distname        ${instrument}-kit-${version}
 dist_subdir       epl-esopipe-${instrument}
-checksums       sha256 372485e50532baceacb966d9163ed5f2e03959226603ea8af59642229a224f88
+checksums       sha256 9a00534bcad9814aa14ee74de1c53da992c827089b9f42749777057af48502f9
 
 worksrcdir          ${instrument}-calib-${pl_version}
 extract.post_args   "| tar -xf - ${distname}/${instrument}-calib-${pl_version}.tar.gz"
