@@ -7,8 +7,8 @@ set __prefix    ${prefix}
 set prefix      ${__prefix}/libexec/epl/devel
 name            epl-esopipe-${instrument}-datastatic-devel
 set __name      esopipe-${instrument}-datastatic
-set pl_version  2.1.0
-version         2.1.0-2
+set pl_version  2.1.1
+version         2.1.1-git_P7eba9e00_C2966dd22
 revision      0
 categories      science
 license         GPL-2+
@@ -23,7 +23,7 @@ long_description ESO data reduction pipeline for the ERIS instrument. \
 master_sites    https://ftp.eso.org/pub/dfs/pipelines/kit_devel
 distname        ${instrument}-kit-${version}
 dist_subdir     epl-esopipe-${instrument}
-checksums       sha256 e3627e141a0a170cc3c926eb1beaa9f262f98110fe6a7abc17a0a5d60a1a99b0
+checksums       sha256 babafe27157d11b103cc817b95d08ec848962849091741a6f9b489886fa5b8e1
 
 worksrcdir          ${instrument}-calib-${pl_version}
 extract.post_args   "| tar -xf - ${distname}/${instrument}-calib-${pl_version}.tar.gz"
