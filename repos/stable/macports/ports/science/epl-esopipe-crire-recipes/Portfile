@@ -9,7 +9,7 @@ set prefix      ${__prefix}/libexec/epl/stable
 name            epl-esopipe-${instrument}-recipes
 set __name      esopipe-${instrument}-recipes
 set pl_version  2.3.19
-version         2.3.19-15
+version         2.3.19-16
 revision        0
 categories      science
 license         GPL-2+
@@ -28,7 +28,7 @@ compilers.setup   gcc clang
 configure.install ${__prefix}/bin/ginstall
 
 dist_subdir       epl-esopipe-${instrument}
-checksums       sha256 0a3a191d7e8bc15c22f1c42d14359aa4318c2a79cf5450e8432cb85536e41699
+checksums       sha256 434e90a3c7cc6898e39bf7e888c0fd917f93384164bbcb7d2762bf15f6a2631c
 
 worksrcdir          ${instrument}-${pl_version}
 extract.post_args   "| tar -xf - ${distname}/${instrument}-${pl_version}.tar.gz"
