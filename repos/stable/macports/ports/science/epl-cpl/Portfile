@@ -8,7 +8,7 @@ set prefix      ${__prefix}/libexec/epl/stable
 name            epl-cpl
 set __name      cpl
 version         7.4
-revision       0
+revision       1
 categories      science
 license         GPL-2+
 platforms       darwin

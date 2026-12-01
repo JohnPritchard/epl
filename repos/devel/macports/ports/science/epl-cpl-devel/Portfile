@@ -6,7 +6,7 @@ PortGroup      compilers 1.0
 name            epl-cpl-devel
 set __name      cpl
 version         7.4
-revision       0
+revision       1
 categories      science
 license         GPL-2+
 platforms       darwin
