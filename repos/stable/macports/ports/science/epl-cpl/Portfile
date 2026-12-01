@@ -53,6 +53,8 @@ patch {
   }
 }
 
+depends_build   port:coreutils
+
 depends_lib     port:epl-cext \
                 port:epl-cfitsio \
                 port:fftw-3 \
