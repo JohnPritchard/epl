@@ -7,7 +7,7 @@ set __prefix    ${prefix}
 set prefix      ${__prefix}/libexec/epl/testing
 name            epl-esorex-testing
 set __name      esorex
-version         3.14b
+version         3.14
 revision       0
 categories      science
 license         GPL-2+
@@ -31,7 +31,7 @@ compilers.choose  cc cpp cxx fc
 compilers.setup   gcc clang
 configure.install ${__prefix}/bin/ginstall
 
-checksums       sha256 9dd9a74ac4ce98fbacfe645fd303eb73f4ab9a36228ac8564a3647340102d7a2
+checksums       sha256 2fcccb680be7f70758798c150cdbbe5687df8faca2a26de9a093e073d7cbe812
 
 depends_lib     port:epl-cext-testing port:epl-cpl-testing port:libffi
 
