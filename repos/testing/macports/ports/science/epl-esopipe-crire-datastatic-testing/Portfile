@@ -8,7 +8,7 @@ set prefix      ${__prefix}/libexec/epl/testing
 name            epl-esopipe-${instrument}-datastatic-testing
 set __name      esopipe-${instrument}-datastatic
 set pl_version  2.3.19
-version         2.3.19-15
+version         2.3.19-16
 revision       0
 categories      science
 license         GPL-2+
@@ -23,7 +23,7 @@ long_description ESO data reduction pipeline for the CRIRES instrument. \
 master_sites    https://ftp.eso.org/pub/dfs/pipelines/instruments/${instrument}s
 distname        ${instrument}-kit-${version}
 dist_subdir       epl-esopipe-${instrument}
-checksums       sha256 0a3a191d7e8bc15c22f1c42d14359aa4318c2a79cf5450e8432cb85536e41699
+checksums       sha256 434e90a3c7cc6898e39bf7e888c0fd917f93384164bbcb7d2762bf15f6a2631c
 
 worksrcdir          ${instrument}-calib-${pl_version}
 extract.post_args   "| tar -xf - ${distname}/${instrument}-calib-${pl_version}.tar.gz"
