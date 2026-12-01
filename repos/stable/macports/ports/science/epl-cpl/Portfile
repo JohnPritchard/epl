@@ -29,7 +29,7 @@ distname        ${__name}-${version}
 
 compilers.choose  cc cpp cxx fc
 compilers.setup   gcc clang
-configure.install ${prefix}/bin/ginstall
+configure.install ${__prefix}/bin/ginstall
 
 checksums       sha256 63171467e9deab880842f3e5589c02698c4637cf75106c4aa39affd84ecd8bd4
 
@@ -63,9 +63,9 @@ depends_lib     port:epl-cext \
 configure.args  --prefix=${prefix} \
                 --disable-threads \
                 --with-cext=${prefix} \
+                --with-system-cext \
                 --with-cfitsio=${prefix} \
                 --with-fftw=${__prefix} \
-                --with-system-cext \
                 --with-wcslib=${__prefix}
 
 use_parallel_build  no
