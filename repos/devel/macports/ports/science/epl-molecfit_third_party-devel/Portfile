@@ -7,7 +7,6 @@ set __prefix    ${prefix}
 set prefix      ${__prefix}/libexec/epl/devel
 name            epl-molecfit_third_party-devel
 set __name      molecfit_third_party
-set __name      molecfit_third_party
 set __nd__name  [strsed ${__name} g/-devel//]
 version         1.9.5
 revision       3
@@ -22,6 +21,8 @@ homepage        http://www.eso.org/sci/software/pipelines/skytools/molecfit
 master_sites    https://ftp.eso.org/pub/dfs/pipelines/libraries/${__name}
 distname        ${__name}-${version}
 distfiles       ${__name}-${version}.tar
+dist_subdir     epl-${__name}
+
 checksums       sha256 d71ff1cbf1eaec211af64b6b0fa4d8400282274b0a63ddf992ba0ab494d59161
 
 compilers.choose  cc fc
