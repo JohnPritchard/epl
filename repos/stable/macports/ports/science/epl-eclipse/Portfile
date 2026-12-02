@@ -42,7 +42,6 @@ post-extract {
 
 post-configure {
   reinplace "s@^CC .*@CC = ${configure.cc}@" \
-    ${worksrcpath}/qfits/config.make \
     ${worksrcpath}/config.make \
     ${worksrcpath}/src/irstd/Makefile
 }
