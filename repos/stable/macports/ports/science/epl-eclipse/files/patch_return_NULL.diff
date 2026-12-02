@@ -1,0 +1,11 @@
+--- src/iproc/irstd.c.orig	2026-12-02 10:03:11
++++ src/iproc/irstd.c	2026-12-02 10:05:01
+@@ -299,7 +299,7 @@
+     irstd       *   refstar ;
+     
+     /* Test entries */
+-    if (cat == NULL) return ;
++    if (cat == NULL) return NULL ;
+     if (!strcmp(cat, "all")) return NULL ;
+     
+     /* Search closest star */
