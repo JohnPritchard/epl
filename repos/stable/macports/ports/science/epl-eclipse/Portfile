@@ -19,9 +19,10 @@ long_description an ANSI C library, focused mainly on image and 1d signal proces
                 used in this library have usually nothing specific to astronomy, \
                 they gather the know-how in the field of image and signal processing \
                 and attempt to make them useful to write astronomical data processing programs.
+
 homepage        https://www.eso.org/sci/software/eclipse/
 master_sites    https://ftp.eso.org/pub/eclipse/latest/
-distname        ${__name}-main.${version}
+distname        ${__name}-main-${version}
 
 
 compilers.choose  cc cpp cxx fc
