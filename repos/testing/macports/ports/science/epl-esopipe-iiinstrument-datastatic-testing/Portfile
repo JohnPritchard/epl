@@ -8,7 +8,7 @@ set prefix      ${__prefix}/libexec/epl/testing
 name            epl-esopipe-${instrument}-datastatic-testing
 set __name      esopipe-${instrument}-datastatic
 set pl_version 0.1.17
-version         0.1.17
+version         0.1.17-2
 revision      0
 categories      science
 license         GPL-2+
@@ -23,7 +23,7 @@ long_description ESO data reduction pipeline for the example template instrument
 master_sites    https://ftp.eso.org/pub/dfs/pipelines/instruments/${instrument}
 distname        ${instrument}-kit-${version}
 dist_subdir       epl-esopipe-${instrument}
-checksums       sha256 95b05848a74ec5a43d258d196578e2bbc9f41fdd0795b93a948314719e01e6d8
+checksums       sha256 c7950764d8f28c45a76f75f4978527b1cfd710b2bcb2ce7564d0d2732e5e184f
 
 worksrcdir          ${instrument}-calib-${pl_version}
 extract.post_args   "| tar -xf - ${distname}/${instrument}-calib-${pl_version}.tar.gz"
