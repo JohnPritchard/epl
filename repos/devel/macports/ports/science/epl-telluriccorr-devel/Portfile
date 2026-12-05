@@ -86,4 +86,7 @@ variant enable_omp description "Enable OpenMP" {
   if {[clang_variant_isset]} {
     configure.cflags-append "-Wno-error=undef"
   }
+  # We also add +reentrant so that cfistio and cpl get compiled with
+  # the appropriate variants
+  default_variants-append +reentrant
 }

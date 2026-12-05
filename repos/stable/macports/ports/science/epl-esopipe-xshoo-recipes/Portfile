@@ -118,7 +118,11 @@ variant enable_omp description "Enable OpenMP" {
     reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/hdrl_utils.h
     reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/catalogue/hdrl_cat_def.h
   }
+  # We also add +reentrant so that cfistio and cpl get compiled with
+  # the appropriate variants
+  default_variants-append +reentrant
 }
+
 variant mf_exp_ver description "Use the molecfit experimental version" {
     notes "Installed the Molecfit Experimental version"
     set mf_exp_ver_version 3.8.9.82

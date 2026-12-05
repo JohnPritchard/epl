@@ -110,4 +110,7 @@ variant enable_omp description "Enable OpenMP" {
     reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/hdrl_utils.h
     reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/catalogue/hdrl_cat_def.h
   }
+  # We also add +reentrant so that cfistio and cpl get compiled with
+  # the appropriate variants
+  default_variants-append +reentrant
 }

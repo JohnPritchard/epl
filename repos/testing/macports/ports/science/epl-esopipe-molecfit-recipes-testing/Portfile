@@ -106,4 +106,7 @@ livecheck.regex     ${instrument}-kit-(\[0-9.-\]+)${extract.suffix}
 
 variant enable_omp description "Enable OpenMP" {
   notes "molecfit openMP enabled via telluriccorr..."
+  # We also add +reentrant so that cfistio and cpl get compiled with
+  # the appropriate variants
+  default_variants-append +reentrant
 }
