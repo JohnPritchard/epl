@@ -1,0 +1,4 @@
+#! /bin/bash
+for channel in ${1:- stable testing devel} ; do
+  sudo -u macports portindex repos/${channel}/macports/ports
+done
