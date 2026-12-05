@@ -56,6 +56,9 @@ variant reentrant description "Enable threads" {
   configure.args -DUSE_PTHREADS=ON
 }
 
+if {[clang_variant_isset] || [gcc_variant_isset]} {
+  default_variants +reentrant
+}
 
 variant sse2 description "Enable sse2" {
   configure.args -DUSE_SSE2=ON
