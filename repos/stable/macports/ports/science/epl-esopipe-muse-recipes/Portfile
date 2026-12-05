@@ -39,7 +39,7 @@ post-extract {
 }
 
 set python_default_version 3.14
-python.default_version  [join [lrange [split ${python_default_version} .] 0 1] ""]
+set python.default_version  [join [lrange [split ${python_default_version} .] 0 1] ""]
 
 depends_build   port:pkgconfig port:coreutils
 depends_lib     port:cairo \
