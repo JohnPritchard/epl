@@ -8,7 +8,7 @@ set prefix      ${__prefix}/libexec/epl/devel
 name            epl-esoreflex-devel
 set __name      esoreflex
 version         2.11.5
-revision        32
+revision        33
 categories      science
 license         GPL-2+ and ASL-1.1 and ASL-2.0 and ASL-like and BSD \
                 and BSD-style and CDDL and CPL and CC BY-NC-SA 3.0 and Custom \
@@ -121,9 +121,9 @@ destroot {
     ln -s ${prefix}/bin/esoreflex ${destroot}${__prefix}/bin/epl-esoreflex-devel
     ln -s ${prefix}/bin/esoreflex_set_memory ${destroot}${__prefix}/bin/epl-esoreflex_set_memory-devel
     xinstall -m 755 -d ${destroot}${prefix}/bin
-    reinplace "s|\${XAUTHORITY+XAUTHORITY=\"\$XAUTHORITY\"}|& \${OMP_NUM_THREADS+OMP_NUM_THREADS=\"\$OMP_NUM_THREADS\"}|" ${destroot}${prefix}/share/${targetname}/esoreflex/bin/esoreflex
-    reinplace "s|\${XAUTHORITY+XAUTHORITY=\"\$XAUTHORITY\"}|& \${MF_ODA_DISABLE+MF_ODA_DISABLE=\"\$MF_ODA_DISABLE\"}|" ${destroot}${prefix}/share/${targetname}/esoreflex/bin/esoreflex
-    reinplace "s|\${XAUTHORITY+XAUTHORITY=\"\$XAUTHORITY\"}|& \${MF_ODA_RM_TMP_DIR+MF_ODA_RM_TMP_DIR=\"\$MF_ODA_RM_TMP_DIR\"}|" ${destroot}${prefix}/share/${targetname}/esoreflex/bin/esoreflex
+    reinplace "s|\${XAUTHORITY+XAUTHORITY=\"\$XAUTHORITY\"}|& \${OMP_NUM_THREADS:+OMP_NUM_THREADS=\"\$OMP_NUM_THREADS\"}|" ${destroot}${prefix}/share/${targetname}/esoreflex/bin/esoreflex
+    reinplace "s|\${XAUTHORITY+XAUTHORITY=\"\$XAUTHORITY\"}|& \${MF_ODA_DISABLE:+MF_ODA_DISABLE=\"\$MF_ODA_DISABLE\"}|" ${destroot}${prefix}/share/${targetname}/esoreflex/bin/esoreflex
+    reinplace "s|\${XAUTHORITY+XAUTHORITY=\"\$XAUTHORITY\"}|& \${MF_ODA_RM_TMP_DIR:+MF_ODA_RM_TMP_DIR=\"\$MF_ODA_RM_TMP_DIR\"}|" ${destroot}${prefix}/share/${targetname}/esoreflex/bin/esoreflex
     ln -s ${prefix}/share/${targetname}/esoreflex/bin/esoreflex ${destroot}${prefix}/bin/esoreflex
     ln -s ${prefix}/share/${targetname}/esoreflex/bin/esoreflex_set_memory ${destroot}${prefix}/bin/esoreflex_set_memory
     xinstall -m 755 -d ${destroot}${prefix}/etc
