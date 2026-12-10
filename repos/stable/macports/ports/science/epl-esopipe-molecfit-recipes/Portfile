@@ -55,11 +55,6 @@ post-destroot {
 use_parallel_build  no
 
 
-if {[clang_variant_isset] && [variant_isset enable_omp]} {
-  configure.ldflags-append "-I/opt/local/include/libomp -L/opt/local/lib/libomp"
-}
-
-
 variant O2 description "Set optimisation level to -O2, (Macports default is Os)" {
   configure.optflags  -O2
 }
@@ -109,6 +104,9 @@ variant enable_omp description "Enable OpenMP" {
   # We also add +reentrant so that cfistio and cpl get compiled with
   # the appropriate variants
   default_variants-append +reentrant
+  if {[clang_variant_isset]} {
+    configure.ldflags-append "-I/opt/local/include/libomp -L/opt/local/lib/libomp"
+  }
 }
 
 variant mf_exp_ver description "Use the molecfit experimental version" {
