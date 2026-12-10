@@ -65,7 +65,7 @@ post-destroot {
 use_parallel_build  no
 
 
-if {[clang_variant_isset] && [variant_isset enable_omp]} {
+if {[clang_variant_isset] && {[variant_isset enable_omp] || [variant_isset force_omp]}} {
   configure.ldflags-append "-I/opt/local/include/libomp -L/opt/local/lib/libomp"
 }
 
