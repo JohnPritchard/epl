@@ -110,8 +110,8 @@ livecheck.regex     ${instrument}-kit-(\[0-9.-\]+)${extract.suffix}
 
 variant enable_omp description "Enable OpenMP" {
   post-extract {
-    reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/hdrl_utils.h
     reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/catalogue/hdrl_cat_def.h
+    reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/hdrl_utils.h
   }
   # We also add +reentrant so that cfistio and cpl get compiled with
   # the appropriate variants
