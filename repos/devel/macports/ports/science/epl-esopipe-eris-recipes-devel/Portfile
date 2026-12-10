@@ -98,3 +98,17 @@ variant ld_classic description "Use the classic linker" {
 livecheck.url       https://www.eso.org/sci/software/pipe_aem_table.html
 #livecheck.url       https://ftp.eso.org/pub/dfs/pipelines/repositories/devel/kit/reflex_cfg/reflex_devel.txt
 livecheck.regex     ${instrument}-kit-(\[0-9.-\]+)${extract.suffix}
+
+variant enable_omp description "Enable OpenMP" {
+  post-extract {
+    reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/hdrl_buffer.c
+    reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/catalogue/hdrl_cat_def.h
+    reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/hdrl_utils.h
+  }
+  # We also add +reentrant so that cfistio and cpl get compiled with
+  # the appropriate variants
+  default_variants-append +reentrant
+  if {[clang_variant_isset]} {
+    configure.ldflags-append "-I/opt/local/include/libomp -L/opt/local/lib/libomp"
+  }
+}
