@@ -100,6 +100,7 @@ livecheck.url       https://www.eso.org/sci/software/pipe_aem_table.html
 livecheck.regex     ${instrument}-kit-(\[0-9.-\]+)${extract.suffix}
 
 variant enable_omp description "Enable OpenMP" {
+  configure.args-append --enable-openmp
   post-extract {
     reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/catalogue/hdrl_cat_def.h
     reinplace "s| \&\& \!defined( *__APPLE__ *)||"  ${worksrcpath}/hdrl/hdrl_utils.h
