@@ -8,8 +8,8 @@ set __prefix    ${prefix}
 set prefix      ${__prefix}/libexec/epl/devel
 name            epl-esopipe-${instrument}-recipes-devel
 set __name      esopipe-${instrument}-recipes
-set pl_version  5.9.0
-version         5.9.0-5_svn303823_branch
+set pl_version  5.9.1
+version         5.9.1-git_Pb7556dff_Cdc18cc62
 revision        0
 categories      science
 license         GPL-2+
@@ -28,7 +28,7 @@ compilers.setup   gcc clang
 configure.install ${__prefix}/bin/ginstall
 
 dist_subdir     epl-esopipe-${instrument}
-checksums       sha256 f9ffafca91895a89f9890c2ba1ab785b5a0716ac8a1d119394a87c65bf9036f7
+checksums       sha256 2de0994809d4da2604bbcfc31c2a1152ccb1856a5681ba8077265474a40ea17c
 
 worksrcdir          ${instrument}-${pl_version}
 extract.post_args   "| tar -xf - ${distname}/${instrument}-${pl_version}.tar.gz"
