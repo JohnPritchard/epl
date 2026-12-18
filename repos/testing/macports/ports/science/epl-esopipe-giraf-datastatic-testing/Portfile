@@ -7,8 +7,8 @@ set __prefix    ${prefix}
 set prefix      ${__prefix}/libexec/epl/testing
 name            epl-esopipe-${instrument}-datastatic-testing
 set __name      esopipe-${instrument}-datastatic
-set pl_version 2.18.4
-version         2.18.4-8
+set pl_version 2.19.5
+version         2.19.5-6
 revision      0
 categories      science
 license         GPL-2+
@@ -23,7 +23,7 @@ long_description ESO data reduction pipeline for the GIRAFFE instrument. \
 master_sites    https://ftp.eso.org/pub/dfs/pipelines/instruments/${instrument}fe
 distname        ${instrument}-kit-${version}
 dist_subdir       epl-esopipe-${instrument}
-checksums       sha256 8caa7b229c3643451a63e19ddc859f1445c4fc8fd17e758a567ad27937ee5c18
+checksums       sha256 ef3ab2c63414efe7c118d48e6502512f460166a5cb0323917d66fc94ac90201a
 
 worksrcdir          ${instrument}-calib-${pl_version}
 extract.post_args   "| tar -xf - ${distname}/${instrument}-calib-${pl_version}.tar.gz"
